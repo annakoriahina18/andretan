@@ -1,6 +1,12 @@
 // Маніфест готових постів. Новий пост: додайте HTML у posts/, рядок сюди
 // і запустіть posts/render.ps1. Нові пости додаються зверху.
 window.POSTS = [
+  { id: 'jacket-tulle-rose', w: 1080, h: 1920,
+    title: 'Жакет із трояндою з фатину',
+    template: 'Story / Magazine Spread',
+    campaign: 'Black Friday 2026',
+    date: '2026-11-29',
+    caption: 'Сучасна інтерпретація класичного жакета. Подовжений крій та акцентна деталь на талії створюють виразний силует.\n\n10 599 ₴' },
   { id: 'dress-maxi-white-satin', w: 1080, h: 1920,
     title: 'Сукня максі на бретелях, біла',
     template: 'Story / Product Card',

@@ -2,6 +2,7 @@
 <html lang="uk"><head><meta charset="utf-8">
 <title>ANDRE TAN — обкладинка Highlight</title>
 <!-- Обкладинка Highlight 1080×1080 (як аватарки): highlight.html?<фон>~<текст>, напр. highlight.html?blush~Black%20Friday (фон: black, white, beige, blush, mint)
+     Необов’язково: ~<шрифт>~<формат> — шрифт: cormorant-italic (за замовчуванням, з теми), manrope-light, manrope; формат: story = 1080×1920 (як шаблон Highlight / New)
      Той самий вигляд, що й шаблони Highlight у дизайн-системі (класи hl-cover, hl--*, шрифт і розмір — з теми). -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Manrope:ital,wght@0,300..800;1,300..800&display=block" rel="stylesheet">
 <link rel="stylesheet" href="../tokens.css">
@@ -11,11 +12,17 @@
   html,body{margin:0;width:1080px;height:1080px;overflow:hidden}
   .canvas.hl-sq{width:1080px;height:1080px}
   .hl-cover__title{white-space:nowrap}
+  .canvas.hl-sq.story{height:1920px} html.story,html.story body{height:1920px}
+  .f-cormorant-italic .hl-cover__title{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400}
+  .f-manrope-light .hl-cover__title{font-family:"Manrope",sans-serif;font-style:normal;font-weight:300}
+  .f-manrope .hl-cover__title{font-family:"Manrope",sans-serif;font-style:normal;font-weight:400}
 </style></head>
 <body>
 <div class="canvas hl-sq hl-cover" id="c"><span class="hl-cover__title" id="t"></span><span class="hl-cover__rule"></span></div>
 <script>
-  const [bg, txt] = decodeURIComponent(location.search.slice(1)).split('~'); // «~», бо «&» ламає запуск Edge у Windows
+  const [bg, txt, font, size] = decodeURIComponent(location.search.slice(1)).split('~'); // «~», бо «&» ламає запуск Edge у Windows
+  if (font) document.getElementById('c').classList.add('f-' + font);
+  if (size === 'story') { document.getElementById('c').classList.add('story'); document.documentElement.classList.add('story'); }
   document.getElementById('c').classList.add('hl--' + (bg || 'black'));
   document.getElementById('t').textContent = txt || 'New';
   // довгий текст зменшуємо, щоб він вмістився в коло профілю (≈ 78% ширини)

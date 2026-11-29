@@ -15,14 +15,17 @@
 </head>
 <body>
 
-<div class="canvas c-story bg-white" data-name="Story / Drop Title · Пальто на запах">
+<div class="canvas c-story bg-white" data-post="coat-wrap-beige-drop" data-name="Story / Drop Title · Пальто на запах">
   <!-- фото зсунуте так, щоб модель стояла лівіше, а правий верх лишився під текст -->
   <div class="photo fill has-image" style="background-image:url('assets/coat-wrap-beige.jpg');background-size:cover;background-position:100% center"></div>
   <div class="layer pad-story">
     <div class="stack gap-24 end" style="margin-top:20px;margin-left:auto;max-width:420px">
-      <div class="t-caps-l" style="font-size:calc(var(--at-post-size-caps-l) * 1.5);line-height:1.3">Пальто довге на&nbsp;запах</div>
-      <div class="t-caps-m" style="line-height:1.5">з поясом та високим коміром · бежеве</div>
-      <div class="t-price">12 999 ₴</div>
+      <div class="t-caps-l" style="line-height: 1.3; font-size: calc(var(--at-post-size-caps-l) * 1.5);" data-label="Назва" data-t="name">Пальто довге на&nbsp;запах</div>
+      <div>
+        <div class="t-caps-m" style="line-height: 1.5;" data-label="Опис" data-t="desc">з&nbsp;поясом та&nbsp;високим коміром</div>
+        <div class="t-caps-m" style="line-height: 1.5;" data-label="Колір" data-t="color">бежеве</div>
+      </div>
+      <div class="t-price" data-label="Ціна" data-t="price">12 999 ₴</div>
     </div>
   </div>
 </div>

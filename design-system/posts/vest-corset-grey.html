@@ -15,12 +15,16 @@
 </head>
 <body>
 
-<div class="canvas c-story bg-white" data-name="Story / Product Card · Жилет корсетний">
+<div class="canvas c-story bg-white" data-post="vest-corset-grey" data-name="Story / Product Card · Жилет корсетний">
   <div class="photo has-image" style="position:absolute;left:0;top:0;width:1080px;height:1300px;background-image:url('assets/vest-corset-grey.jpg');background-position:center 8%"></div>
   <!-- усі тексти — класи DS, шрифт і розмір змінюються в редакторі (Caps M / S, Ціна) -->
   <div class="layer center stack gap-24" style="top:1300px;padding:56px var(--at-margin-story) var(--at-safe-story-bottom)">
-    <div class="t-caps-m" style="max-width:860px;line-height:1.5">Жилет корсетний приталений на гудзиках зі знімними бретелями сірий</div>
-    <div class="t-price">4 599 ₴</div>
+    <div style="max-width:860px">
+      <div class="t-caps-m" style="line-height: 1.5;" data-label="Назва" data-t="name">Жилет корсетний приталений</div>
+      <div class="t-caps-m" style="line-height: 1.5;" data-label="Опис" data-t="desc">на&nbsp;гудзиках зі&nbsp;знімними бретелями</div>
+      <div class="t-caps-m" style="line-height: 1.5;" data-label="Колір" data-t="color">сірий</div>
+    </div>
+    <div class="t-price" data-label="Ціна" data-t="price">4 599 ₴</div>
   </div>
 </div>
 

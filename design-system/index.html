@@ -451,12 +451,31 @@
   <h4 class="sub">Нові шаблони за референсами · увесь текст у безпечній зоні, відступи через .stack</h4>
   <div class="frames">
     <div class="canvas c-story bg-white" data-name="Story / Product Card">
-      <div class="photo" style="position:absolute;left:0;top:0;width:1080px;height:1360px"></div>
-      <span class="badge badge--white" style="position:absolute;left:50%;transform:translateX(-50%);top:1272px">Sale −16%</span>
-      <div class="layer center stack gap-16" style="top:1360px;padding:56px var(--at-margin-story) var(--at-safe-story-bottom)">
+      <!-- фото майже на весь екран, внизу низька біла панель: назва великими літерами, стара ціна закреслена і нова червоним (референс: reference st1/photo_2026-11-25_15-43-22.jpg) -->
+      <div class="photo" style="position:absolute;left:0;top:0;width:1080px;height:1580px"></div>
+      <div class="layer center stack gap-16" style="top:1580px;padding:44px var(--at-margin-story) 0">
         <div class="t-caps-m" style="max-width:820px;line-height:1.5">Куртка з еко-шкіри<br>з еластичною вставкою</div>
         <div class="price price--sale"><div class="price__row"><span class="price__old">5 490 UAH</span><span class="price__value">4 590 UAH</span></div></div>
       </div><div class="safe-zones"><i></i><i></i></div>
+    </div>
+
+    <div class="canvas c-story bg-black" data-name="Story / Price Callouts">
+      <!-- фото на весь екран, від кожної речі тонка біла лінія з точкою до цінника (референс: reference st1/photo_2026-11-25_18-14-21.jpg).
+           Точку й лінію рухайте в SVG (координати полотна), цінник — через left/right/top. Усе в безпечній зоні. -->
+      <div class="photo fill"></div>
+      <svg class="callouts" viewBox="0 0 1080 1920" aria-hidden="true">
+        <line x1="250" y1="900" x2="520" y2="780"/><circle cx="520" cy="780" r="8"/>
+        <line x1="830" y1="1300" x2="600" y2="1150"/><circle cx="600" cy="1150" r="8"/>
+      </svg>
+      <div class="callout price price--sale" style="left:var(--at-margin-story);top:900px">
+        <span class="badge badge--white"><span class="price__name">Блуза з органзи</span></span>
+        <div class="badge badge--white"><div class="price__row"><span class="price__old">3 990 UAH</span><span class="price__value">2 790 UAH</span></div></div>
+      </div>
+      <div class="callout price price--sale" style="right:var(--at-margin-story);top:1300px">
+        <span class="badge badge--white"><span class="price__name">Спідниця з еко-шкіри</span></span>
+        <div class="badge badge--white"><div class="price__row"><span class="price__old">5 490 UAH</span><span class="price__value">3 290 UAH</span></div></div>
+      </div>
+      <div class="safe-zones"><i></i><i></i></div>
     </div>
 
     <div class="canvas c-story bg-black" data-name="Story / Two Products">

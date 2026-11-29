@@ -107,7 +107,9 @@
   --at-post-caption: "Manrope", "Helvetica Neue", Arial, sans-serif;  /* Caps M / S — підписи, дати */
   --at-post-price: "Manrope", "Helvetica Neue", Arial, sans-serif;    /* ціни */
   --at-post-script: "Ballet", "Cormorant Garamond", cursive; /* Cormorant — лише для кирилиці, якої в Ballet немає */
-  --at-post-cover: "Cormorant Garamond", "Times New Roman", serif; /* Cover — контрастний серіф обкладинок сторіс */
+  --at-post-cover: "Cormorant Garamond", "Times New Roman", serif; /* Cover — прямі рядки обкладинки («5 looks», «Cold») */
+  --at-post-cover-italic: "Cormorant Garamond", "Times New Roman", serif; /* Cover курсив — курсивне слово («from», «season») */
+  --at-post-cover-large: "Cormorant Garamond", "Times New Roman", serif; /* Cover великий напис («ANDRE TAN», «Styling») */
 
   /* Товщини, регістр і розміри (полотно 1080px) — їх змінює редактор через theme.css */
   --at-post-display-weight: 700;
@@ -130,7 +132,8 @@
   --at-post-size-caps-s: 16px;
   --at-post-size-price: 30px;
   --at-post-size-logo: 44px;
-  --at-post-size-cover: 230px;     /* «5 looks» / «from» */
+  --at-post-size-cover: 230px;     /* «5 looks», «Cold» — прямі рядки обкладинки */
+  --at-post-size-cover-italic: 230px; /* «from», «season» — курсивне слово обкладинки */
   --at-post-size-cover-l: 156px;   /* велике «ANDRE TAN» на обкладинці */
   /* Трекінг (відстань між літерами) у частках em — змінює редактор */
   --at-post-track-caps-l: 0.08em;   /* Caps L */
@@ -166,9 +169,10 @@
 :is(.canvas, .post-type) .hl-cover__title { font-family: var(--at-font-logo); font-size: calc(var(--at-post-size-logo) * 2.9); }
 /* Cover — серифні заголовки обкладинок сторіс: .t-cover (рядки), .t-cover-italic (курсивне слово), .t-cover-l (широкий напис великими) */
 :is(.canvas, .post-type) .t-cover   { font: 400 var(--at-post-size-cover)/0.86 var(--at-post-cover); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
-:is(.canvas, .post-type) .t-cover-l { font: 400 var(--at-post-size-cover-l)/1 var(--at-post-cover); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; }
-:is(.canvas, .post-type) :is(.t-cover, .t-cover-l) { font-style: var(--at-post-cover-style, normal); }
-:is(.canvas, .post-type) .t-cover.t-cover-italic { font-style: italic; }
+:is(.canvas, .post-type) .t-cover-l { font: 400 var(--at-post-size-cover-l)/1 var(--at-post-cover-large); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; }
+:is(.canvas, .post-type) .t-cover { font-style: var(--at-post-cover-style, normal); }
+:is(.canvas, .post-type) .t-cover-l { font-style: var(--at-post-cover-large-style, normal); }
+:is(.canvas, .post-type) .t-cover.t-cover-italic { font-family: var(--at-post-cover-italic); font-style: var(--at-post-cover-italic-style, italic); font-size: var(--at-post-size-cover-italic); }
 /* Накреслення (прямий / курсив) — з редактора: шрифт «Cormorant Garamond Italic» вмикає курсив у своєму блоці */
 :is(.canvas, .post-type) :is(.t-display-xl, .t-display-l, .disc-circle) { font-style: var(--at-post-display-style, normal); }
 :is(.canvas, .post-type) :is(.t-h1, .t-h2, .t-h3) { font-style: var(--at-post-heading-style, normal); }

@@ -108,6 +108,22 @@
 .price--light { color: var(--at-text-inverse); }
 .price--light .price__old { color: var(--at-text-secondary-inverse); }
 
+/* ── Price Callout (виноска від речі до цінника поверх фото) ──
+   .callouts — SVG на все полотно з лініями й точками (координати полотна 1080×1920).
+   .callout — цінник (.price --sale) з двох окремих білих плашок Badge --white: зверху назва, під нею ціни (стара закреслена, нова червоним).
+   Шрифти, розміри й трекінг — від Badge і Price Tag, тож редактор змінює їх разом з усією системою. */
+.callouts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.35)); }
+.callouts line { stroke: var(--at-white); stroke-width: 2; }
+.callouts circle { fill: var(--at-white); }
+/* --dark: для світлих фото — чорні лінії й точки (разом з цінником Badge --outline-dark + Price Tag --sale) */
+.callouts--dark { filter: none; }
+.callouts--dark line { stroke: var(--at-black); stroke-width: 1.5; }
+.callouts--dark circle { fill: var(--at-black); }
+.callout.badge--outline-dark { text-shadow: none; box-shadow: none; }
+.callout { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.callout > .badge { align-self: auto; padding: 12px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.14); }
+
 /* ── Slide Counter ── */
 .counter { display: inline-flex; align-items: center; gap: 16px; font: 400 16px/1.2 var(--at-font-body); letter-spacing: .32em; }
 .counter::before { content: attr(data-cur); }
@@ -143,3 +159,8 @@
 .ff-ballet          { font-family: "Ballet", "Cormorant Garamond", cursive; font-weight: 400; font-style: normal; }
 .ff-imperial        { font-family: "Imperial Script", "Cormorant Garamond", cursive; font-weight: 400; font-style: normal; }
 .ff-petit           { font-family: "Petit Formal Script", "Cormorant Garamond", cursive; font-weight: 400; font-style: normal; }
+
+/* Рядок окремих коротких текстів через «·» (кольори товару тощо): кожне слово — окремий елемент
+   для редагування, крапки малює CSS, тож їх не треба набирати й вони не злипаються з текстом */
+.inline-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; }
+.inline-list > * + *::before { content: "·"; padding: 0 0.5em; }

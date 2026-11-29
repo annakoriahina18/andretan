@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Приталена сукня міді · Two Products — ANDRE TAN</title>
+<!-- Готова сторіс. Шаблон: Story / Two Products · 1080×1920, адаптований під один товар:
+     зверху-зліва назва й опис, справа біля спідниці — кольори й ціни.
+     Фото 2:3 цілком (1080×1620), притиснуте до низу; зверху колір стіни з фото. Модель не обрізана.
+     Рендер у PNG: powershell -ExecutionPolicy Bypass -File posts/render.ps1 dress-midi-belt-two -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Manrope:wght@300;400;500&family=Montserrat:wght@700&family=Ballet:opsz@16..72&family=Imperial+Script&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="post.css">
+</head>
+<body>
+
+<div class="canvas c-story bg-white" data-name="Story / Two Products · Приталена сукня міді" data-post="dress-midi-belt-two">
+  <!-- фото не обрізане: на всю ширину, притиснуте до низу; зверху — колір стіни з фото з плавним переходом -->
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#E1E2E7 0%,#EAEAEC 50%,#E1E1E1 100%)"></div>
+  <div class="photo has-image" style="position:absolute;left:0;top:300px;width:1080px;height:1620px;background-image:url('assets/dress-midi-belt.jpg');background-size:100% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 80px);mask-image:linear-gradient(180deg,transparent 0,#000 80px)"></div>
+  <div class="stack gap-16" style="position:absolute;left:var(--at-margin-story);top:230px;width:600px">
+    <div class="t-body-l" data-label="Назва" data-t="name"><span class="ff ff-cormorant" data-ff="cormorant">ПРИТАЛЕНА СУКНЯ МІДІ</span></div>
+    <div class="t-body-l c-secondary" style="text-wrap: balance;" data-label="Опис" data-t="desc"><span class="ff ff-manrope" data-ff="manrope">з&nbsp;коротким рукавом і&nbsp;функціональними кишенями</span></div>
+  </div>
+  <div class="stack gap-16 end" style="position:absolute;right:var(--at-margin-story);top:1130px;width:280px;text-align:right">
+    <div class="t-body-l" data-label="Колір 1" data-t="color-1"><font face="Manrope, Helvetica Neue, Arial, sans-serif">коричнева</font></div>
+    <div class="t-body-l" data-label="Колір 2" data-t="color-2"><span class="ff ff-manrope" data-ff="manrope">світло-коричнева</span></div>
+    <div class="t-body-l" data-label="Колір 3" data-t="color-3"><span class="ff ff-manrope" data-ff="manrope">джинсова</span></div>
+    <div class="price price--sale" style="margin-top:16px"><div class="price__row"><span class="price__old" data-label="Стара ціна" data-t="old">5 799 ₴</span><span class="price__value" data-label="Ціна" data-t="price">3 479 ₴</span></div></div>
+  </div>
+</div>
+
+<script src="../typo.js"></script>
+</body>
+</html>

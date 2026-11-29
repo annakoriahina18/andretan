@@ -15,12 +15,16 @@
 </head>
 <body>
 
-<div class="canvas c-story bg-white" data-name="Story / Product Card · Корсет бандо">
+<div class="canvas c-story bg-white" data-post="corset-bandeau-fuchsia" data-name="Story / Product Card · Корсет бандо">
   <div class="photo has-image" style="position:absolute;left:0;top:0;width:1080px;height:1300px;background-image:url('assets/corset-bandeau-fuchsia.jpg');background-position:center 8%"></div>
   <!-- усі тексти — класи DS, шрифт і розмір змінюються в редакторі (Caps M / S, Ціна) -->
   <div class="layer center stack gap-24" style="top:1300px;padding:56px var(--at-margin-story) var(--at-safe-story-bottom)">
-    <div class="t-caps-m" style="max-width:860px;line-height:1.5">Корсет бандо на блискавці з баскою у клітинку фуксія</div>
-    <div class="t-price">4 599 ₴</div>
+    <div style="max-width:860px">
+      <div class="t-caps-m" style="line-height: 1.5;" data-label="Назва" data-t="name">Корсет бандо на&nbsp;блискавці</div>
+      <div class="t-caps-m" style="line-height: 1.5;" data-label="Опис" data-t="desc">з&nbsp;баскою у&nbsp;клітинку</div>
+      <div class="t-caps-m" style="line-height: 1.5;" data-label="Колір" data-t="color">фуксія</div>
+    </div>
+    <div class="t-price" data-label="Ціна" data-t="price">4 599 ₴</div>
   </div>
 </div>
 

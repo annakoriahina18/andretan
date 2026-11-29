@@ -1,6 +1,12 @@
 // Маніфест готових постів. Новий пост: додайте HTML у posts/, рядок сюди
 // і запустіть posts/render.ps1. Нові пости додаються зверху.
 window.POSTS = [
+  { id: 'dress-pearl-shoulder', w: 1080, h: 1920,
+    title: 'Сукня з акцентом на плечі',
+    template: 'Story / Product Card',
+    campaign: 'Black Friday 2026',
+    date: '2026-11-29',
+    caption: 'Сукня з акцентом на плечі та витонченим силуетом. Ідеальна модель для образів, у яких хочеться поєднати жіночність і характер.\n\n8 999 ₴' },
   { id: 'dress-lace-feather-split', w: 1080, h: 1920,
     title: 'Not your ordinary dress — Editorial Split',
     template: 'Story / Editorial Split',

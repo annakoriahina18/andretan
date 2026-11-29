@@ -1,6 +1,18 @@
 // Маніфест готових постів. Новий пост: додайте HTML у posts/, рядок сюди
 // і запустіть posts/render.ps1. Нові пости додаються зверху.
 window.POSTS = [
+  { id: 'shirt-milk-volume', w: 1080, h: 1920,
+    title: 'Сорочка з об’ємними рукавами, молочна',
+    template: 'Story / Magazine Spread',
+    campaign: 'Black Friday 2026',
+    date: '2026-11-29',
+    caption: 'Об’ємні рукави, делікатний молочний відтінок і красивий акцент на деталях. Та сама сорочка, яка легко зробить образ особливим\n\n5 599 ₴' },
+  { id: 'coat-pearl-back', w: 1080, h: 1920,
+    title: 'The art of being chic — пальто з перлами на спинці',
+    template: 'Story / Magazine Spread',
+    campaign: 'Black Friday 2026',
+    date: '2026-11-29',
+    caption: 'The art of being chic. Лаконічний дизайн із несподіваним акцентом на спинці. Саме та деталь, що робить образ особливим\n\n12 999 ₴' },
   { id: 'jacket-tulle-rose', w: 1080, h: 1920,
     title: 'Жакет із трояндою з фатину',
     template: 'Story / Magazine Spread',

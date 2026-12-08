@@ -1,6 +1,12 @@
 // Маніфест готових постів. Новий пост: додайте HTML у posts/, рядок сюди
 // і запустіть posts/render.ps1. Нові пости додаються зверху.
 window.POSTS = [
+  { id: 'winter-puffer-belt', w: 1080, h: 1920,
+    title: 'WINTER with ANDRE TAN — пуховик з поясом',
+    template: 'Story / New Arrival · V7 Overlap',
+    campaign: 'Winter 2026',
+    date: '2026-12-08',
+    caption: 'WINTER with ANDRE TAN' },
   { id: 'shirt-milk-volume', w: 1080, h: 1920,
     title: 'Сорочка з об’ємними рукавами, молочна',
     template: 'Story / Magazine Spread',

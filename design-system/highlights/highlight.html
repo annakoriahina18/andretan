@@ -16,6 +16,7 @@
   .f-cormorant-italic .hl-cover__title{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400}
   .f-manrope-light .hl-cover__title{font-family:"Manrope",sans-serif;font-style:normal;font-weight:300}
   .f-manrope .hl-cover__title{font-family:"Manrope",sans-serif;font-style:normal;font-weight:400}
+  .f-manrope-light .hl-cover__title,.f-manrope .hl-cover__title{line-height:1.25} /* у Manrope довші виносні (p, y) — щоб риска не налазила */
 </style></head>
 <body>
 <div class="canvas hl-sq hl-cover" id="c"><span class="hl-cover__title" id="t"></span><span class="hl-cover__rule"></span></div>
@@ -26,7 +27,12 @@
   document.getElementById('c').classList.add('hl--' + (bg || 'black'));
   document.getElementById('t').textContent = txt || 'New';
   // довгий текст зменшуємо, щоб він вмістився в коло профілю (≈ 78% ширини)
-  document.fonts.ready.then(() => {
+  // явно довантажуємо потрібне накреслення, інакше headless-рендер іноді встигає зняти запасний шрифт
+  const tEl = document.getElementById('t'), cs = getComputedStyle(tEl);
+  document.body.style.visibility = 'hidden';
+  document.fonts.load(`${cs.fontStyle} ${cs.fontWeight} 128px ${cs.fontFamily}`, tEl.textContent).then(() => document.fonts.ready).then(() => {
+    document.body.style.visibility = '';
+    document.documentElement.dataset.w = tEl.getBoundingClientRect().width.toFixed(1);
     const t = document.getElementById('t'), w = t.getBoundingClientRect().width;
     if (w > 840) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * 840 / w) + 'px';
   });

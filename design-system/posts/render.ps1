@@ -21,6 +21,9 @@ if ($Only) { $posts = $posts | Where-Object { $Only -contains $_.Id } }
 
 $ErrorActionPreference = 'Continue'  # Edge пише службові попередження в stderr
 $tmpProfile = Join-Path $env:TEMP 'andretan-render-profile'
+# Перший запуск Edge не встигає завантажити Google Fonts (виходить запасний шрифт),
+# тож перший пост рендеримо двічі: перший раз — лише прогрів кешу шрифтів.
+$posts = @($posts); if ($posts.Count) { $posts = @($posts[0]) + $posts }
 foreach ($p in $posts) {
   $src = 'file:///' + ((Join-Path $dir "$($p.Id).html") -replace '\\', '/')
   $png = Join-Path $out "$($p.Id).png"

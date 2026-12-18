@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>DRESSED FOR DECEMBER · Photo Mosaic — ANDRE TAN</title>
+<!-- Готовий пост. Шаблон: Post / Photo Mosaic · 1080×1350.
+     Рендер у PNG: powershell -ExecutionPolicy Bypass -File posts/render.ps1 dressed-december -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Manrope:wght@300;400;500&family=Montserrat:wght@700&family=Ballet:opsz@16..72&family=Imperial+Script&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="post.css">
+</head>
+<body>
+
+<div class="canvas c-post bg-white" data-name="Post / Photo Mosaic · DRESSED FOR DECEMBER" data-post="dressed-december">
+  <!-- 4 фото 2×2, на всю ширину, без полів з боків; погляди моделей спрямовані всередину. Напис і логотип — у білій смузі між парами. Фото в кольорі -->
+  <div class="mosaic" style="--mosaic-w:540px;row-gap:120px">
+    <div class="photo has-image" style="background-image:url('assets/dressed-december-2.jpg');aspect-ratio:auto;height:615px;background-position:center 68%"></div>
+    <div class="photo has-image" style="background-image:url('assets/dressed-december-3.jpg');aspect-ratio:auto;height:615px;background-position:center 78%"></div>
+    <div class="photo has-image" style="background-image:url('assets/dressed-december-4.jpg');aspect-ratio:auto;height:615px;background-position:center 53%"></div>
+    <div class="photo has-image" style="background-image:url('assets/dressed-december-1.jpg');aspect-ratio:auto;height:615px;background-position:center 51%"></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:615px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap">
+    <div style="display:flex;flex-direction:row;align-items:center;gap:16px">
+      <div class="t-display-l" data-label="Заголовок 1" data-t="title-1" style="font-size:60px;line-height:1;text-transform:none"><span class="ff ff-cormorant-italic" data-ff="cormorant-italic">DRESSED FOR</span></div>
+      <div class="t-display-l" data-label="Заголовок 2" data-t="title-2" style="font-size:60px;line-height:1;text-transform:none"><span class="ff ff-cormorant-italic" data-ff="cormorant-italic">DECEMBER</span></div>
+    </div>
+    <div class="logo" data-label="Логотип" data-t="logo" style="font-size:26px;line-height:1;margin-top:4px">ANDRE TAN</div>
+  </div>
+</div>
+
+<script src="../typo.js"></script>
+</body>
+</html>

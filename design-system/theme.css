@@ -1,8 +1,9 @@
 /* ANDRE TAN — тема з редактора. Порожня = все як у tokens.css.
    Файл генерує редактор (editor/), вручну не редагуйте.
-   editor-state: {"vars":{"--at-post-size-caps-m":"26px","--at-post-size-caps-s":"24px","--at-post-size-price":"48px"},"fonts":{"caption":{"family":"Manrope","weight":200},"price":{"family":"Cormorant Garamond","weight":400}},"texts":{"bf-blouse-drop-noscrim":{"logo":"#000000","meta":"#000000","title-1":"#C1121C","title-2":"#C1121C"},"bf-blouse-drop-soft":{"title-1":"#C1121C","title-2":"#C1121C"},"bf-blouse-story-noscrim":{"logo":"#000000","meta":"#000000","title-1":"#C1121C","title-2":"#C1121C"},"bf-blouse-story-soft":{"title-1":"#C1121C","title-2":"#C1121C"}}} */
+   editor-state: {"vars":{"--at-post-display-case":"none","--at-post-size-caps-m":"26px","--at-post-size-caps-s":"24px","--at-post-size-price":"48px"},"fonts":{"caption":{"family":"Manrope","weight":200},"price":{"family":"Cormorant Garamond","weight":400}},"texts":{"bf-blouse-drop-noscrim":{"logo":"#000000","meta":"#000000","title-1":"#C1121C","title-2":"#C1121C"},"bf-blouse-drop-soft":{"title-1":"#C1121C","title-2":"#C1121C"},"bf-blouse-story-noscrim":{"logo":"#000000","meta":"#000000","title-1":"#C1121C","title-2":"#C1121C"},"bf-blouse-story-soft":{"title-1":"#C1121C","title-2":"#C1121C"}}} */
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200&family=Cormorant+Garamond&display=swap");
 :root {
+  --at-post-display-case: none;
   --at-post-size-caps-m: 26px;
   --at-post-size-caps-s: 24px;
   --at-post-size-price: 48px;

@@ -20,6 +20,24 @@ button, input, select { font: inherit; color: inherit; }
 .ed-btn--dark:hover { background: #000; }
 .ed-btn--ghost { border-color: transparent; color: #6E6A65; }
 .ed-btn:disabled { opacity: .5; cursor: progress; }
+.ed-add-btn { width: 100%; margin: 0 0 10px; }
+.ed-add-btn[aria-pressed="true"] { background: #B3121D; border-color: #B3121D; color: #fff; }
+/* Розмір кожного тексту окремо — під повзунком ролі */
+.sz-texts { margin: 2px 0 16px; padding: 10px 12px; background: #F6F4F1; }
+.sz-texts__h { font-size: 11px; color: #6E6A65; margin-bottom: 6px; }
+.sz-row { display: grid; grid-template-columns: 84px 1fr 62px auto 28px; align-items: center; gap: 8px; min-height: 36px; }
+.sz-row__l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.sz-row input { width: 100%; min-width: 0; accent-color: #141414; }
+.sz-row input[type=number] { padding: 4px 6px; border: 1px solid #DDD8D2; background: #fff; }
+.sz-row .unit { color: #6E6A65; }
+.sz-row .undo { visibility: hidden; }
+.sz-row.is-changed .undo { visibility: visible; }
+/* Стрілки «відмінити / повернути» */
+.ed-hist { display: flex; gap: 4px; margin-right: 8px; }
+.ed-hist .ed-btn { width: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; transition: transform 140ms cubic-bezier(.23,1,.32,1); }
+.ed-hist .ed-btn:active { transform: scale(.96); }
+.ed-hist .ed-btn:disabled { opacity: .3; cursor: default; background: #fff; transform: none; }
+.ed-hist svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 :is(.ed-btn, select, input, .undo):focus-visible { outline: 2px solid #B3121D; outline-offset: 2px; }
 
 .ed-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 400px 1fr; }
@@ -91,11 +109,24 @@ button, input, select { font: inherit; color: inherit; }
 .ctl--range .ex:empty { display: none; }
 /* кольори окремих текстів поста */
 .tcl .lbl { display: flex; flex-direction: column; min-width: 0; }
+.tcl { flex-wrap: wrap; }
+.tsz { flex: 0 0 100%; display: flex; align-items: center; gap: 8px; padding-left: 8px; }
+.tsz__l { flex: 0 0 52px; font-size: 11px; color: #6E6A65; }
+.tsz input[type=range] { flex: 1; min-width: 60px; accent-color: #141414; }
+.tsz input[type=number] { width: 62px; padding: 4px 6px; border: 1px solid #DDD8D2; }
+.tsz .unit { color: #6E6A65; }
+.tfont select { flex: 1; min-width: 0; padding: 4px 6px; border: 1px solid #DDD8D2; background: #fff; font: inherit; font-size: 12px; }
+.tsz .undo { visibility: hidden; }
+.tsz.is-changed .undo { visibility: visible; }
+.tsz.is-changed .tsz__l { color: #B3121D; }
 .tcl .lbl small { font-size: 10px; color: #6E6A65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
 /* режими редагування тексту в прев'ю */
 .ed-modes { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
 .ed-modes .ed-btn { min-height: 30px; padding: 6px 10px; font-size: 10px; }
 .ed-modes .ed-btn.is-on { background: #141414; color: #fff; border-color: #141414; }
+.ed-align { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 6px; }
+.ed-align__l { flex: 0 0 72px; font-size: 11px; color: #6E6A65; }
+.ed-align .ed-btn { min-height: 30px; padding: 6px 10px; font-size: 10px; }
 #move-info { color: #B3121D; min-height: 1em; }
 
 /* Панель шрифту виділених слів/літер — над виділенням у прев'ю */
@@ -105,3 +136,15 @@ button, input, select { font: inherit; color: inherit; }
 .ed-ffbar button { font-size: 17px; line-height: 1; padding: 7px 10px; background: #fff; border: 1px solid #ddd; color: #111; cursor: pointer; }
 .ed-ffbar button:hover { border-color: #111; }
 .ed-ffbar .ed-ffbar__reset { font: 500 12px/1 Manrope, sans-serif; color: #B3121D; border-color: #B3121D; }
+/* повзунок, що у відкритому пості нічого не змінює, — приглушений, щоб не здавалося, що він зламаний */
+.ctl--range.is-unused .lbl, .ctl--range.is-unused input { opacity: .45; }
+
+/* «Шрифти постів»: під роллю — кожен її текст зі своїм шрифтом */
+.role__texts:empty { display: none; }
+.role__texts { margin-top: 12px; padding-top: 10px; border-top: 1px solid #E6E1DA; display: grid; gap: 8px; }
+.role__texts-h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #6E6A65; }
+.rtx { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 10px; align-items: center; font-size: 13px; }
+.rtx__l { min-width: 0; }
+.rtx__l small { display: block; color: #9A948D; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rtx__f { width: 100%; font: inherit; padding: 4px 6px; }
+.rtx.is-changed .rtx__l { color: #B3121D; }

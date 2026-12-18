@@ -164,3 +164,29 @@
    для редагування, крапки малює CSS, тож їх не треба набирати й вони не злипаються з текстом */
 .inline-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; }
 .inline-list > * + *::before { content: "·"; padding: 0 0.5em; }
+
+/* ── Look Grid (6 образів з номерами, референс: reference/photo_2026-12-17_15-34-44.jpg) ──
+   Сітка 3×2. Рамка фото — 2:3, тож фото товару лягає повністю, без обрізання.
+   Номер стоїть на верхньому краї фото; назва й колір під фото — окремі елементи для редактора. */
+.look-grid { display: grid; grid-template-columns: repeat(3, 262px); justify-content: space-between; row-gap: 40px; }
+.look { position: relative; }
+.look .photo { width: 100%; aspect-ratio: 2 / 3; }
+:is(.look, .mosaic) .photo::after { max-width: 80%; text-align: center; line-height: 1.5; letter-spacing: .16em; }
+.look .look__num { position: absolute; z-index: 1; left: 28px; top: -14px; font-weight: 400; line-height: 1; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; }
+.look__cap { display: flex; flex-wrap: wrap; column-gap: 8px; margin-top: 14px; }
+.look__cap .t-body-m { font-size: calc(var(--at-post-size-body-m) * 0.77); line-height: 1.35; }
+.look__color { text-transform: uppercase; }
+.look-title { display: flex; flex-direction: column; gap: 8px; }
+.look-title .t-h3 { font-weight: 400; text-transform: uppercase; }
+.look-title .t-display-l { font-size: calc(var(--at-post-size-display-l) * 0.31); line-height: 1.2; letter-spacing: 0; }
+.c-story .look-grid { grid-template-columns: repeat(3, 284px); row-gap: 56px; }
+
+/* ── Photo Mosaic (4 фото 2×2, референс: reference/photo_2026-12-17_15-34-16.jpg) ──
+   Фото в парі стоять впритул, між парами — біла смуга. Рамки 2:3, без обрізання.
+   --bw робить усі фото чорно-білими; приберіть клас, щоб лишити колір. */
+.mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: center; align-content: center; }
+.mosaic .photo { width: var(--mosaic-w); aspect-ratio: 2 / 3; }
+.mosaic .photo:nth-child(4n+2), .mosaic .photo:nth-child(4n+3) { background-color: var(--at-surface-stone); }
+.c-post .mosaic  { --mosaic-w: 416px; row-gap: 102px; }
+.c-story .mosaic { --mosaic-w: 540px; row-gap: 148px; }
+.mosaic--bw .photo { filter: grayscale(1); }

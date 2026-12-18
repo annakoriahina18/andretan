@@ -15,14 +15,15 @@
     ['Акценти', ['red-600', 'pink-300', 'pink-100', 'mint-300', 'mint-100', 'turquoise-600']],
   ];
   const SIZES = [ // [ключ, назва, мін, макс, класи, на які діє цей розмір]
-    ['display-xl', 'Display XL', 60, 260, '.t-display-xl'], ['display-l', 'Display L', 48, 180, '.t-display-l, .disc-circle'],
-    ['h1', 'H1', 40, 140, '.t-h1'], ['h2', 'H2', 28, 100, '.t-h2'], ['h3', 'H3', 22, 80, '.t-h3'],
-    ['script', 'Script-акцент', 40, 180, '.t-h2-italic'], ['script-l', 'Script L', 60, 260, '.t-script-l'],
-    ['body-l', 'Body L', 18, 48, '.t-body-l'], ['body-m', 'Body M', 16, 40, '.t-body-m'],
-    ['caps-l', 'Caps L', 12, 60, '.t-caps-l'], ['caps-m', 'Caps M', 10, 48, '.t-caps-m, .price__name, .btn'], ['caps-s', 'Caps S', 10, 40, '.t-caps-s, .meta-row span, .badge, .counter'],
-    ['price', 'Ціна', 16, 72, '.t-price, .price__value, .price-chip, .price__old'],
-    ['logo', 'Логотип і назви хайлайтів', 16, 120, '.logo, .hl-cover__title'],
-    ['cover', 'Cover — «5 looks»', 80, 360, '.t-cover'], ['cover-l', 'Cover — великий напис', 60, 260, '.t-cover-l'],
+    // максимуми збільшено (2026-12-08): тексти можна робити значно більшими
+    ['display-xl', 'Display XL', 60, 520, '.t-display-xl'], ['display-l', 'Display L', 48, 400, '.t-display-l, .disc-circle'],
+    ['h1', 'H1', 40, 320, '.t-h1'], ['h2', 'H2', 28, 240, '.t-h2'], ['h3', 'H3', 22, 200, '.t-h3'],
+    ['script', 'Script-акцент', 40, 400, '.t-h2-italic'], ['script-l', 'Script L', 60, 520, '.t-script-l'],
+    ['body-l', 'Body L', 18, 120, '.t-body-l'], ['body-m', 'Body M', 16, 120, '.t-body-m'],
+    ['caps-l', 'Caps L', 12, 160, '.t-caps-l'], ['caps-m', 'Caps M', 10, 140, '.t-caps-m, .price__name, .btn'], ['caps-s', 'Caps S', 10, 120, '.t-caps-s, .meta-row span, .badge, .counter'],
+    ['price', 'Ціна', 16, 200, '.t-price, .price__value, .price-chip, .price__old'],
+    ['logo', 'Логотип і назви хайлайтів', 16, 280, '.logo, .hl-cover__title'],
+    ['cover', 'Cover — «5 looks», «Cold»', 80, 640, '.t-cover:not(.t-cover-italic)'], ['cover-italic', 'Cover курсив — «from», «season»', 80, 640, '.t-cover-italic'], ['cover-l', 'Cover — великий напис', 60, 520, '.t-cover-l'],
   ];
   // трекінг — у сотих частках em (8 = 0.08em); 0 = літери без додаткового відступу
   const TRACKS = [['--at-post-track-caps-l', 'Caps L — назви', 0, 40], ['--at-post-track-caption', 'Caps M / S, мітки, кнопки', 0, 40], ['--at-post-track-logo', 'Логотип і сайт', 0, 40]];
@@ -54,7 +55,9 @@
     { id: 'caption', v: '--at-post-caption', label: 'Caps M / S — підписи, назви товарів, мітки', weight: '--at-post-caption-weight', sample: 'ПІДПИС', sel: '.t-caps-m, .t-caps-s, .price__name, .meta-row span, .badge, .counter, .btn' },
     { id: 'price', v: '--at-post-price', label: 'Ціна', weight: '--at-post-price-weight', sample: '12 999 ₴', sel: '.t-price, .price__value, .price-chip, .price__old' },
     { id: 'script', v: '--at-post-script', label: 'Script — рукописний акцент', sample: 'new arrival', sel: '.t-script-l, .t-h2-italic, .italic' },
-    { id: 'cover', v: '--at-post-cover', label: 'Cover — серифні заголовки обкладинок сторіс', sample: '5 looks from', sel: '.t-cover, .t-cover-l' },
+    { id: 'cover', v: '--at-post-cover', label: 'Cover — прямі рядки обкладинки («5 looks», «Cold»)', sample: '5 looks', sel: '.t-cover:not(.t-cover-italic)' },
+    { id: 'cover-italic', v: '--at-post-cover-italic', base: 'Cormorant Garamond Italic', label: 'Cover курсив — курсивне слово («from», «season»)', sample: 'from', sel: '.t-cover-italic' },
+    { id: 'cover-large', v: '--at-post-cover-large', label: 'Cover великий напис («ANDRE TAN», «Styling»)', sample: 'ANDRE TAN', sel: '.t-cover-l' },
     { id: 'logo', v: '--at-font-logo', label: 'Логотип і назви хайлайтів', sample: 'ANDRE TAN', sel: '.logo, .hl-cover__title' },
   ];
 
@@ -70,6 +73,7 @@
   const secondFamily = stack => (stack.split(',')[1] || '').trim().replace(/^["']|["']$/g, '');
   const clampW = (m, w) => m.w.length === 1 ? m.w[0] : Math.min(m.w[1], Math.max(m.w[0], Math.round(w / 100) * 100));
   const roleDefault = r => {
+    if (r.base) return { family: r.base, weight: 400 };
     const fam = firstFamily(def(r.v));
     return { family: fontMeta(fam) ? fam : '', weight: r.weight ? +def(r.weight) : 400 };
   };
@@ -81,7 +85,7 @@
   const sortTexts = t => Object.fromEntries(Object.entries(t || {}).filter(([, o]) => Object.keys(o).length).sort(([a], [b]) => a.localeCompare(b)).map(([k, o]) => [k, sortObj(o)]));
   const norm = s => JSON.stringify({ vars: sortObj(s.vars), fonts: sortObj(s.fonts), texts: sortTexts(s.texts) });
   // тексти поста, змінені прямо в прев'ю (зберігаються в posts/<id>.html)
-  const postEdit = { dirty: false, id: null, canvas: null };
+  const postEdit = { dirty: false, id: null, canvas: null, savedKey: '' };
   const dirty = () => norm(state) !== saved || postEdit.dirty;
   const cur = n => state.vars[n] ?? def(n);
   const roleCur = r => state.fonts[r.id] || roleDefault(r);
@@ -163,13 +167,17 @@
     changed();
   }
   // таблиця кольорів для текстів поста, відкритого в прев'ю (елементи з data-t)
+  // поки користувач тримає мишку на повзунку/полі панелі — панель не перебудовуємо (інакше повзунок зникає з-під курсора)
+  let tcBusy = false, tcPending = false;
   function renderTextColors() {
     const box = $('#textcolors'); if (!box) return;
+    if (tcBusy || (box.contains(document.activeElement) && document.activeElement.matches('input'))) { tcPending = true; refreshTextSamples(); return; }
+    tcPending = false;
     const p = previews[+pv.value], doc = frame.contentDocument;
     const canvas = p && p.id && doc && doc.querySelector(`.canvas[data-post="${p.id}"]`);
     const items = canvas ? [...canvas.querySelectorAll('[data-t]')] : [];
     if (!items.length) {
-      box.innerHTML = `<p class="ed-hint">${p && p.id ? 'У цьому пості тексти ще не позначені для окремого фарбування.' : 'Оберіть у прев\'ю готовий пост — тут з\'являться його тексти.'}</p>`;
+      box.innerHTML = `<p class="ed-hint">${p && p.id ? 'У цьому пості тексти ще не позначені для окремого редагування.' : 'Оберіть у прев\'ю готовий пост — тут з\'являться його тексти.'}</p>`;
       return;
     }
     const own = state.texts[p.id] || {};
@@ -179,17 +187,114 @@
       // базовий колір = колір без окремого правила: на мить знімаємо data-t і читаємо колір
       el.removeAttribute('data-t'); const base = toHex(getComputedStyle(el).color); el.setAttribute('data-t', k);
       const v = own[k] || base;
+      // розмір цього напису: власний (inline font-size у пості) або базовий з повзунків розмірів
+      const ownSize = el.style.fontSize ? Math.round(parseFloat(el.style.fontSize)) : 0;
+      const keep = el.style.fontSize; el.style.fontSize = ''; const baseSize = Math.round(parseFloat(getComputedStyle(el).fontSize)); el.style.fontSize = keep;
+      const sz = ownSize || baseSize, min = Math.max(8, Math.round(baseSize * 0.3)), max = Math.max(sz, Math.round(baseSize * 6), 400);
+      // шрифт цього напису: власний (inline font-family у пості) або шрифт ролі з шаблону
+      const ownFont = fontKeyOf(el);
+      const kf = [el.style.fontFamily, el.style.fontStyle, el.style.fontWeight]; el.style.fontFamily = el.style.fontStyle = el.style.fontWeight = '';
+      const baseFont = firstFamily(getComputedStyle(el).fontFamily) + (getComputedStyle(el).fontStyle === 'italic' ? ' Italic' : '');
+      [el.style.fontFamily, el.style.fontStyle, el.style.fontWeight] = kf;
+      const fontOpts = `<option value="">Як у шаблоні · ${baseFont}</option>` + FF.map(([fk, n]) => `<option value="${fk}" ${fk === ownFont ? 'selected' : ''}>${n}${fontMeta(n).cyr ? '' : ' · без кирилиці'}</option>`).join('');
       return `<div class="ctl tcl${own[k] ? ' is-changed' : ''}" data-key="${k}" data-base="${base}" title="${sample.replace(/"/g, '&quot;')}">
         <input type="color" value="${v.toLowerCase()}" aria-label="${label}"><input type="text" class="hex" value="${v}" maxlength="7" spellcheck="false" aria-label="${label} HEX">
-        <span class="lbl">${label}<small>${sample}</small></span>${undoBtn}</div>`;
+        <span class="lbl">${label}<small>${sample}</small></span>${undoBtn}
+        <div class="tsz${ownSize ? ' is-changed' : ''}" data-base="${baseSize}"><span class="tsz__l">Розмір</span><input type="range" min="${min}" max="${max}" step="1" value="${sz}" aria-label="${label}, розмір"><input type="number" min="${min}" max="${max}" value="${sz}" aria-label="${label}, розмір у px"><span class="unit">px</span><button class="undo tsz-undo" type="button" title="Розмір як у шаблоні (${baseSize} px)" aria-label="Розмір як у шаблоні">↺</button></div>
+        <div class="tsz tfont${ownFont ? ' is-changed' : ''}"><span class="tsz__l">Шрифт</span><select aria-label="${label}, шрифт">${fontOpts}</select><button class="undo tfont-undo" type="button" title="Шрифт як у шаблоні" aria-label="Шрифт як у шаблоні">↺</button></div></div>`;
     }).join('');
+  }
+  // оновити лише підписи-зразки в рядках (без перебудови повзунків)
+  function refreshTextSamples() {
+    const box = $('#textcolors'), c = postEdit.canvas; if (!box || !c) return;
+    box.querySelectorAll('.tcl').forEach(row => {
+      const el = c.querySelector(`[data-t="${row.dataset.key}"]`), sm = row.querySelector('.lbl small');
+      if (el && sm) { const s = el.innerText.replace(/\s+/g, ' ').trim(); sm.textContent = s; row.title = s; }
+    });
+  }
+  // окремий розмір напису — inline font-size у пості (зберігається разом з текстами кнопкою «Зберегти»)
+  const textEl = key => postEdit.canvas && postEdit.canvas.querySelector(`[data-t="${key}"]`);
+  function setTextSize(row, px) {
+    const el = textEl(row.dataset.key); if (!el) return;
+    const tsz = row.querySelector('.tsz'), base = +tsz.dataset.base;
+    if (px == null || px === base) el.style.fontSize = ''; else el.style.fontSize = `${px}px`;
+    if (!el.getAttribute('style')) el.removeAttribute('style');
+    tsz.classList.toggle('is-changed', !!el.style.fontSize);
+    syncSize(row.dataset.key);
+    postEdit.dirty = true; setStatus('Є незбережені зміни', true);
+  }
+  // розмір напису: власний (inline) і базовий (з повзунка ролі)
+  function sizeInfo(el) {
+    const keep = el.style.fontSize; el.style.fontSize = '';
+    const base = Math.round(parseFloat(getComputedStyle(el).fontSize)); el.style.fontSize = keep;
+    const own = keep ? Math.round(parseFloat(keep)) : 0, v = own || base;
+    return { own, base, v, min: Math.max(8, Math.round(base * 0.3)), max: Math.max(v, Math.round(base * 6), 400) };
+  }
+  // той самий розмір показують два блоки панелі («Тексти поста» і «Розміри тексту») — тримаємо їх однаковими
+  function syncSize(key) {
+    const el = textEl(key); if (!el) return;
+    const i = sizeInfo(el);
+    document.querySelectorAll(`.tcl[data-key="${key}"] .tsz:not(.tfont), .sz-row[data-key="${key}"]`).forEach(r => {
+      r.classList.toggle('is-changed', !!i.own);
+      r.querySelectorAll('input').forEach(n => { if (n !== document.activeElement || n.type === 'range') n.value = i.v; });
+    });
+  }
+  $('#sizes').addEventListener('input', e => {
+    const row = e.target.closest('.sz-row'); if (!row || e.target.value === '') return;
+    e.stopPropagation();
+    const el = textEl(row.dataset.key); if (!el) return;
+    const px = Math.round(+e.target.value); if (!(px > 0)) return;
+    el.style.fontSize = px === sizeInfo(el).base ? '' : `${px}px`;
+    row.querySelectorAll('input').forEach(n => { if (n !== e.target) n.value = px; });
+    postEdit.dirty = true; setStatus('Є незбережені зміни', true); syncSize(row.dataset.key);
+  });
+  $('#sizes').addEventListener('click', e => {
+    const b = e.target.closest('.sz-row .undo'); if (!b) return;
+    e.stopPropagation();
+    const key = b.closest('.sz-row').dataset.key, el = textEl(key); if (!el) return;
+    el.style.fontSize = ''; if (!el.getAttribute('style')) el.removeAttribute('style');
+    postEdit.dirty = true; setStatus('Є незбережені зміни', true); syncSize(key);
+  });
+  // ключ FF напису за його inline-шрифтом ('' — шрифт шаблону)
+  function fontKeyOf(el) {
+    if (!el.style.fontFamily) return '';
+    const fam = firstFamily(el.style.fontFamily), it = el.style.fontStyle === 'italic';
+    const hit = FF.find(([, n]) => { const m = fontMeta(n); return famOf(m) === fam && !!m.ital === it; });
+    return hit ? hit[0] : '';
+  }
+  // окремий шрифт напису — inline font-family/style/weight у пості (зберігається кнопкою «Зберегти»)
+  function applyTextFont(tkey, key) {
+    const el = textEl(tkey); if (!el) return false;
+    const hit = key && FF.find(([k]) => k === key), m = hit && fontMeta(hit[1]);
+    if (!m) { el.style.fontFamily = el.style.fontStyle = el.style.fontWeight = ''; }
+    else { el.style.fontFamily = stackFor(hit[1]); el.style.fontStyle = m.ital ? 'italic' : 'normal'; el.style.fontWeight = m.w.length === 1 ? String(m.w[0]) : ''; }
+    if (!el.getAttribute('style')) el.removeAttribute('style');
+    postEdit.dirty = true; setStatus('Є незбережені зміни', true);
+    return !!m;
+  }
+  function setTextFont(row, key) {
+    const own = applyTextFont(row.dataset.key, key);
+    row.querySelector('.tfont').classList.toggle('is-changed', own);
+    syncSamples();
   }
   const tcBox = $('#textcolors');
   if (tcBox) {
+    tcBox.addEventListener('pointerdown', () => { tcBusy = true; }, true);
+    const tcRelease = () => { if (!tcBusy) return; tcBusy = false; };
+    window.addEventListener('pointerup', tcRelease, true);
+    window.addEventListener('pointercancel', tcRelease, true);
+    tcBox.addEventListener('focusout', () => setTimeout(() => { if (tcPending && !tcBusy && !tcBox.contains(document.activeElement)) renderTextColors(); }, 0));
     tcBox.addEventListener('input', e => {
       e.stopPropagation();
       const t = e.target, row = t.closest('.tcl'); if (!row) return;
       const p = previews[+pv.value]; if (!p || !p.id) return;
+      if (t.closest('.tfont')) return setTextFont(row, t.value);
+      if (t.closest('.tsz')) {
+        if (t.value === '') return;
+        const other = t.closest('.tsz').querySelector(t.type === 'range' ? 'input[type=number]' : 'input[type=range]');
+        other.value = t.value;
+        return setTextSize(row, Math.round(+t.value));
+      }
       let v = t.type === 'color' ? t.value.toUpperCase() : t.value.trim().toUpperCase();
       if (v && v[0] !== '#') v = '#' + v;
       const ok = /^#[0-9A-F]{6}$/.test(v);
@@ -202,6 +307,8 @@
       const b = e.target.closest('.undo'); if (!b) return;
       e.stopPropagation();
       const p = previews[+pv.value], row = b.closest('.tcl');
+      if (b.classList.contains('tsz-undo')) { setTextSize(row, null); renderTextColors(); return; }
+      if (b.classList.contains('tfont-undo')) { setTextFont(row, ''); renderTextColors(); return; }
       setText(p.id, row.dataset.key, null, row.dataset.base);
       renderTextColors();
     });
@@ -287,6 +394,11 @@
     }
   });
   panel.addEventListener('change', e => {
+    if (e.target.classList.contains('rtx__f')) {
+      const row = e.target.closest('.rtx');
+      row.classList.toggle('is-changed', applyTextFont(row.dataset.key, e.target.value));
+      renderTextColors(); return;
+    }
     const t = e.target, role = t.closest('.role'); if (!role) return;
     const r = ROLES.find(x => x.id === role.dataset.role);
     if (t.classList.contains('fam')) {
@@ -343,21 +455,26 @@
     postEdit.id = null; postEdit.canvas = null; postEdit.dirty = false;
     if (!p || !p.id || !doc) return;
     const canvas = doc.querySelector('.canvas'); if (!canvas) return;
-    postEdit.id = p.id; postEdit.canvas = canvas;
+    postEdit.id = p.id; postEdit.canvas = canvas; postEdit.savedKey = keyOf(canvas);
     const st = doc.createElement('style'); st.id = 'ed-edit';
-    st.textContent = '[data-edit]{cursor:text;outline:none}[data-edit]:hover{outline:3px dashed rgba(179,18,29,.6);outline-offset:8px}[data-edit]:focus{outline:3px solid #B3121D;outline-offset:8px}.ed-move [data-edit]{cursor:move;user-select:none}.ed-move [data-edit]:focus{outline:none}.ed-move [data-edit].ed-sel{outline:3px solid #B3121D;outline-offset:8px;background:rgba(179,18,29,.08)}';
+    st.textContent = '[data-edit]{cursor:text;outline:none}[data-edit]:hover{outline:3px dashed rgba(179,18,29,.6);outline-offset:8px}[data-edit]:focus{outline:3px solid #B3121D;outline-offset:8px}.ed-add,.ed-add *{cursor:crosshair!important}[data-added]:focus{min-width:2em}[data-added]:empty::before{content:"Пишіть тут";opacity:.35}.ed-move [data-edit]{cursor:move;user-select:none}.ed-move [data-edit]:focus{outline:none}.ed-move [data-edit].ed-sel{outline:3px solid #B3121D;outline-offset:8px;background:rgba(179,18,29,.08)}';
     doc.head.appendChild(st);
     // напис = елемент із власним текстом (або зі шматками .ff усередині); вкладені .ff — частина напису, не окремий
     canvas.querySelectorAll('*').forEach(el => {
       if (el.matches('[data-ff]') || (el.parentElement && el.parentElement.closest('[data-edit]'))) return;
-      if (![...el.childNodes].some(n => (n.nodeType === 3 && n.textContent.trim()) || (n.nodeType === 1 && n.matches('[data-ff]')))) return;
+      // стертий напис (data-t без тексту) теж лишається редагованим, щоб у нього можна було знову писати
+      const blank = el.matches('[data-t]') && !el.textContent.trim() && !el.querySelector('[data-t]');
+      if (!blank && ![...el.childNodes].some(n => (n.nodeType === 3 && n.textContent.trim()) || (n.nodeType === 1 && n.matches('[data-ff]')))) return;
       el.setAttribute('contenteditable', 'plaintext-only'); el.setAttribute('data-edit', ''); el.spellcheck = false;
     });
     doc.addEventListener('selectionchange', placeFfBar);
+    setupAdd(doc, canvas);
     canvas.addEventListener('input', () => { postEdit.dirty = true; setStatus('Є незбережені зміни', true); });
     setupMove(doc, canvas);
     applyMode();
     canvas.addEventListener('focusout', () => syncSamples());
+    lastEdit = null; // напис, у якому востаннє писали (для вирівнювання в режимі «✎ Текст»)
+    canvas.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-edit]'); if (el) lastEdit = el; });
     // вставка — лише простий текст
     canvas.addEventListener('paste', e => { e.preventDefault(); doc.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); });
   }
@@ -378,6 +495,61 @@
     const [x, y] = getXY([...sel][0]);
     info.textContent = `Виділено: ${sel.size}` + (sel.size === 1 ? ` · зсув ${x}, ${y} px` : '');
   }
+  /* ── Новий напис ──
+     «+ Додати текст» → клік у порожнє місце поста, або подвійний клік там у режимі «✎ Текст».
+     Напис — окремий елемент полотна (data-added) зі своїм data-t, тож розмір, шрифт, колір, переміщення,
+     вирівнювання й історія працюють з ним як з рештою. Порожній доданий напис зникає сам. */
+  let adding = false;
+  function setAdding(on) {
+    adding = !!(on && postEdit.canvas);
+    if (adding && editMode !== 'text') { editMode = 'text'; applyMode(); }
+    $('#btn-add').setAttribute('aria-pressed', String(adding));
+    const doc = frame.contentDocument; if (doc) doc.documentElement.classList.toggle('ed-add', adding);
+    if (adding) $('#move-info').textContent = 'Клікніть у порожнє місце поста — там з\'явиться новий напис. Esc — скасувати.';
+    else if (on) $('#move-info').textContent = 'Спершу оберіть угорі готовий пост — у шаблони дизайн-системи текст не додається.';
+    else updateMoveInfo();
+  }
+  function addText(x, y) {
+    const c = postEdit.canvas, doc = c.ownerDocument, used = state.texts[postEdit.id] || {};
+    let n = 1; while (textEl(`text-${n}`) || used[`text-${n}`]) n++;
+    const el = doc.createElement('div');
+    el.className = 't-body-l'; el.dataset.label = `Доданий текст ${n}`; el.dataset.t = `text-${n}`; el.setAttribute('data-added', '');
+    el.style.cssText = `position:absolute;left:${Math.round(x)}px;top:${Math.round(y - 23)}px;width:max-content;max-width:${Math.round(c.clientWidth - 2 * canvasMargin())}px`;
+    el.setAttribute('contenteditable', 'plaintext-only'); el.setAttribute('data-edit', ''); el.spellcheck = false;
+    // полотно у файлі має закінчуватись новим рядком перед </div> — інакше сервер не знайде його при збереженні
+    const tail = c.lastChild && c.lastChild.nodeType === 3 && c.lastChild.nodeValue.endsWith('\n') ? c.lastChild : c.appendChild(doc.createTextNode('\n'));
+    c.insertBefore(doc.createTextNode('\n  '), tail); c.insertBefore(el, tail);
+    frame.focus(); frame.contentWindow.focus(); el.focus({ preventScroll: true });
+    syncSamples();
+  }
+  function setupAdd(doc, canvas) {
+    setAdding(false);
+    const free = e => editMode === 'text' && !e.target.closest('[data-edit]');
+    doc.addEventListener('mousedown', e => {
+      if (!adding) return;
+      e.preventDefault(); e.stopPropagation();
+      if (!free(e)) return; // клік по наявному напису — чекаємо порожнього місця
+      setAdding(false);
+      const b = canvas.getBoundingClientRect(); addText(e.clientX - b.left, e.clientY - b.top);
+    }, true);
+    canvas.addEventListener('dblclick', e => {
+      if (!free(e)) return;
+      e.preventDefault();
+      const b = canvas.getBoundingClientRect(); addText(e.clientX - b.left, e.clientY - b.top);
+    });
+    doc.addEventListener('keydown', e => { if (e.key === 'Escape' && adding) setAdding(false); });
+    canvas.addEventListener('focusout', e => {
+      const el = e.target.closest && e.target.closest('[data-added]'); if (!el) return;
+      setTimeout(() => {
+        if (!el.isConnected || el.textContent.trim() || doc.activeElement === el && doc.hasFocus()) return;
+        const pre = el.previousSibling; if (pre && pre.nodeType === 3 && !pre.nodeValue.trim()) pre.remove();
+        el.remove(); postEdit.dirty = keyOf(canvas) !== postEdit.savedKey;
+        setStatus(dirty() ? 'Є незбережені зміни' : 'Усе збережено', dirty()); histSoon(); syncSamples();
+      }, 0);
+    });
+  }
+  $('#btn-add').addEventListener('click', () => setAdding(!adding));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && adding) setAdding(false); });
   function setupMove(doc, canvas) {
     sel.clear();
     let drag = null;
@@ -404,12 +576,19 @@
     doc.addEventListener('mouseup', () => { if (drag && drag.moved) markMoved(); drag = null; });
     // стрілки працюють і коли фокус у прев'ю, і коли на сторінці редактора
     doc.addEventListener('keydown', nudgeKey);
+    doc.addEventListener('keydown', histKey, true);
   }
   function nudgeKey(e) {
     if (editMode !== 'move' || !sel.size) return;
     // у полях панелі (HEX, числа, коміт) стрілки лишаємо полям
     const t = e.target; if (t && t.ownerDocument === document && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
     if (e.key === 'Escape') { clearSel(); return; }
+    if (e.key === 'Delete' || e.key === 'Backspace') {
+      const own = [...sel].filter(n => n.hasAttribute('data-added'));
+      e.preventDefault();
+      if (!own.length) { $('#move-info').textContent = 'Delete видаляє лише додані написи. Текст шаблону можна стерти в режимі «✎ Текст».'; return; }
+      own.forEach(n => { sel.delete(n); n.remove(); }); markMoved(); syncSamples(); return;
+    }
     const step = e.shiftKey ? 10 : 1;
     const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
     if (!d) return;
@@ -518,13 +697,51 @@
     }
     updateMoveInfo();
   }
-  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { editMode = b.dataset.mode; applyMode(); }));
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { setAdding(false); editMode = b.dataset.mode; applyMode(); }));
   const resetBtn = $('#move-reset');
   if (resetBtn) resetBtn.addEventListener('click', () => {
     const list = sel.size ? [...sel] : (postEdit.canvas ? [...postEdit.canvas.querySelectorAll('[data-edit]')] : []);
     let any = false; list.forEach(n => { if (n.style.translate) { setXY(n, 0, 0); any = true; } });
     if (any) markMoved();
   });
+
+  /* ── Вирівнювання ──
+     Діє на виділені написи (режим «✥ Переміщення», Shift+клік — кілька) або на напис, у якому щойно писали («✎ Текст»).
+     Положення: по центру полотна, до лівого / правого поля, по центру по вертикалі — рахується за межами самого тексту
+     (не всього блоку), тож центр — це справжній центр літер. Зсув зберігається як translate, як і ручне переміщення.
+     Рядки: вирівнювання рядків усередині багаторядкового напису (text-align). */
+  let lastEdit = null;
+  function alignTargets() {
+    if (!postEdit.canvas) return [];
+    if (sel.size) return [...sel];
+    return lastEdit && postEdit.canvas.contains(lastEdit) ? [lastEdit] : [];
+  }
+  // межі літер напису в координатах полотна
+  function inkBox(el) {
+    const r = el.ownerDocument.createRange(); r.selectNodeContents(el);
+    const b = r.getBoundingClientRect(), c = postEdit.canvas.getBoundingClientRect();
+    return { l: b.left - c.left, r: b.right - c.left, t: b.top - c.top, b: b.bottom - c.top, cw: c.width, ch: c.height };
+  }
+  function canvasMargin() {
+    const cs = getComputedStyle(postEdit.canvas);
+    return parseFloat(cs.getPropertyValue(postEdit.canvas.classList.contains('c-story') ? '--at-margin-story' : '--at-margin-feed')) || 0;
+  }
+  function alignTo(how) {
+    const list = alignTargets();
+    if (!list.length) { const i = $('#move-info'); if (i) i.textContent = 'Спершу виділіть напис: «✥ Переміщення» → клік (Shift+клік — кілька) або клікніть у напис у режимі «✎ Текст».'; return; }
+    const m = canvasMargin();
+    list.forEach(el => {
+      if (how.startsWith('text-')) { el.style.textAlign = how.slice(5); return; }
+      const k = inkBox(el), [x, y] = getXY(el);
+      if (how === 'center') setXY(el, x + (k.cw / 2 - (k.l + k.r) / 2), y);
+      if (how === 'left') setXY(el, x + (m - k.l), y);
+      if (how === 'right') setXY(el, x + (k.cw - m - k.r), y);
+      if (how === 'middle') setXY(el, x, y + (k.ch / 2 - (k.t + k.b) / 2));
+    });
+    markMoved();
+  }
+  document.querySelectorAll('[data-align]').forEach(b => b.addEventListener('mousedown', e => e.preventDefault())); // не знімати фокус з напису
+  document.querySelectorAll('[data-align]').forEach(b => b.addEventListener('click', () => alignTo(b.dataset.align)));
   // чисте полотно для збереження: без службових атрибутів; переноси рядка → <br>
   function postHtml() {
     const c = postEdit.canvas.cloneNode(true);
@@ -544,8 +761,10 @@
   }
   async function savePost() {
     if (!postEdit.id || !postEdit.canvas) return;
-    await api('/api/post', JSON.stringify({ id: postEdit.id, html: postHtml() }));
-    postEdit.dirty = false;
+    const key = keyOf(postEdit.canvas), id = postEdit.id;
+    await api('/api/post', JSON.stringify({ id, html: postHtml() }));
+    if (postEdit.id !== id) return;
+    postEdit.savedKey = key; postEdit.dirty = keyOf(postEdit.canvas) !== key;
   }
   /* Зразки шрифтів = справжні тексти з поста в прев'ю (оновлюються при кожному відкритті).
      Для сторінок дизайн-системи — тексти з розділу за якорем; чого немає — базовий зразок. */
@@ -562,11 +781,19 @@
     ROLES.forEach(r => {
       const el = document.querySelector(`.role[data-role="${r.id}"] .role__sample`); if (!el) return;
       // кожен текст цієї ролі — окремим рядком; якщо ролі в пості немає — інший текст цього ж поста
-      const own = texts(r.sel, 4);
+      const own = texts(r.sel, 12);
       const list = own.length ? own : (r.id !== 'logo' ? texts(ANY, 1) : []);
       const shown = list.length ? list : [r.sample];
       el.innerHTML = shown.map(t => `<div title="${esc(t)}">${esc(t)}</div>`).join('');
       el.closest('.role').dataset.unused = own.length ? '' : '1';
+      // окремі тексти цієї ролі (з data-t) — кожен зі своїм шрифтом
+      const box = el.closest('.role').querySelector('.role__texts') || el.closest('.role').appendChild(Object.assign(document.createElement('div'), { className: 'role__texts' }));
+      const keys = [...new Set([...scope.querySelectorAll(`.canvas :is(${r.sel})`)].map(n => n.closest('[data-t]')).filter(Boolean))];
+      box.innerHTML = keys.length ? '<div class="role__texts-h">Шрифт кожного тексту окремо</div>' + keys.map(n => {
+        const k = n.dataset.t, ownF = fontKeyOf(n), label = n.dataset.label || k, s = txt(n);
+        const opts = `<option value="">Як у ролі вище</option>` + FF.map(([fk, fn]) => `<option value="${fk}" ${fk === ownF ? 'selected' : ''}>${fn}${fontMeta(fn).cyr ? '' : ' · без кирилиці'}</option>`).join('');
+        return `<label class="rtx${ownF ? ' is-changed' : ''}" data-key="${k}" title="${esc(s)}"><span class="rtx__l">${esc(label)}<small>${esc(s)}</small></span><select class="rtx__f" aria-label="${esc(label)}, шрифт">${opts}</select></label>`;
+      }).join('') : '';
     });
     marks(); // оновити підказки під новий пост
     // повзунки розмірів: під кожним — текст поста, який він змінює; яких немає в пості — приглушені
@@ -579,11 +806,38 @@
       if (!ex) { ex = document.createElement('span'); ex.className = 'ex'; ctl.appendChild(ex); }
       ex.textContent = list.length ? list.join(' · ') : 'у цьому пості немає — видно в шаблонах';
       ex.title = ex.textContent;
+      // кожен напис цієї ролі — зі своїм повзунком
+      let box = ctl.nextElementSibling;
+      if (!box || !box.classList.contains('sz-texts')) { box = document.createElement('div'); box.className = 'sz-texts'; ctl.after(box); }
+      const els = postEdit.canvas ? [...postEdit.canvas.querySelectorAll('[data-t]')].filter(n => n.matches(sel)) : [];
+      box.hidden = !els.length;
+      box.innerHTML = els.length ? '<div class="sz-texts__h">Кожен напис окремо</div>' + els.map(n => {
+        const i = sizeInfo(n), name = esc(txt(n) || n.dataset.label || n.dataset.t);
+        return `<div class="sz-row${i.own ? ' is-changed' : ''}" data-key="${n.dataset.t}"><span class="sz-row__l" title="${name}">${name}</span><input type="range" min="${i.min}" max="${i.max}" step="1" value="${i.v}" aria-label="${name}, розмір"><input type="number" min="${i.min}" max="${i.max}" value="${i.v}" aria-label="${name}, розмір у px"><span class="unit">px</span><button class="undo" type="button" title="Розмір як у шаблоні (${i.base} px)" aria-label="${name}: розмір як у шаблоні">↺</button></div>`;
+      }).join('') : '';
+      // у всіх написів власний розмір → спільний повзунок на цей пост не діє
+      if (els.length && els.length === postEdit.canvas.querySelectorAll(`:is(${sel})`).length && els.every(n => n.style.fontSize)) ex.textContent = 'тут не діє — змінюйте нижче';
+    });
+    // відстань між літерами й поля: перевіряємо наживо, чи повзунок щось змінює у відкритому пості
+    const canvases = [...scope.querySelectorAll('.canvas')];
+    const snap = () => canvases.map(c => [...c.querySelectorAll('*')].map(n => { const r = n.getBoundingClientRect(); return getComputedStyle(n).letterSpacing + Math.round(r.left) + ',' + Math.round(r.top) + ',' + Math.round(r.width); }).join('|')).join('#');
+    [...TRACKS.map(([n]) => [n, '0.3em']), ...LAYOUT.map(([n]) => [n, '300px'])].forEach(([n, probe]) => {
+      const ctl = document.querySelector(`.ctl[data-var="${n}"]`); if (!ctl || !canvases.length) return;
+      const before = snap();
+      canvases.forEach(c => c.style.setProperty(n, probe));
+      const works = snap() !== before;
+      canvases.forEach(c => { c.style.removeProperty(n); if (!c.getAttribute('style')) c.removeAttribute('style'); });
+      ctl.classList.toggle('is-unused', !works);
+      ctl.title = works ? '' : 'У відкритому пості цей повзунок нічого не змінює — такого тексту чи поля тут немає';
+      let ex = ctl.querySelector('.ex');
+      if (!ex) { ex = document.createElement('span'); ex.className = 'ex'; ctl.appendChild(ex); }
+      ex.textContent = works ? '' : 'у цьому пості не діє — видно в шаблонах';
     });
     renderTextColors();
   }
-  frame.addEventListener('load', () => { ffBar.hidden = true; ffRange = null; applyPreview(); enableEditing(); syncSamples(); });
+  frame.addEventListener('load', () => { ffBar.hidden = true; ffRange = null; applyPreview(); enableEditing(); syncSamples(); histOpen(); });
   pv.addEventListener('change', async () => {
+    histClose();
     // перед перемиканням прев'ю зберігаємо змінені тексти поточного поста
     if (postEdit.dirty) { try { await savePost(); } catch (err) { show(String(err.message || err)); } }
     showPreview();
@@ -592,12 +846,13 @@
 
   /* ── Статус, збереження, рендер, коміт ── */
   const status = $('#status'), log = $('#log');
-  const setStatus = (t, isDirty) => { status.textContent = t; status.classList.toggle('is-dirty', !!isDirty); };
+  const setStatus = (t, isDirty) => { status.textContent = t; status.classList.toggle('is-dirty', !!isDirty); if (isDirty) histSoon(); };
   function changed() {
     marks(); applyPreview();
     const url = importUrl(ROLES.filter(r => state.fonts[r.id]).map(r => [r, state.fonts[r.id]]));
     const link = $('#ed-fonts'); const href = url || 'data:text/css,'; if (link.getAttribute('href') !== href) link.setAttribute('href', href);
     setStatus(dirty() ? 'Є незбережені зміни' : 'Усе збережено', dirty());
+    histSoon();
   }
   async function api(path, body) {
     const r = await fetch(path, { method: 'POST', body, headers: { 'Content-Type': 'text/plain; charset=utf-8' }, credentials: 'same-origin' });
@@ -614,7 +869,7 @@
     saved = norm(state);
     setStatus('Збережено ✓');
   }
-  const run = fn => async () => { busy(true); try { await fn(); } catch (err) { setStatus('Помилка', true); show(String(err.message || err)); } finally { busy(false); } };
+  const run = fn => async () => { busy(true); try { await fn(); } catch (err) { setStatus('Помилка', true); show(String(err.message || err)); } finally { busy(false); histButtons(); } };
 
   $('#btn-save').addEventListener('click', run(save));
   $('#btn-render').addEventListener('click', run(async () => {
@@ -633,6 +888,85 @@
   $('#btn-reset').addEventListener('click', () => { state = { vars: {}, fonts: {}, texts: {} }; renderPanel(); changed(); });
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); run(save)(); } });
   addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  /* ── Історія: відмінити / повернути ──
+     Крок = різниця між двома станами: тема (повзунки, кольори, шрифти) і/або полотно відкритого поста
+     (тексти, розміри, зсуви). Зміни, що йдуть поспіль (друк, рух повзунка), зливаються в один крок.
+     «Зберегти» історію не стирає. Кроки поста пам'ятаються, поки відкрита вкладка редактора. */
+  const HIST_MAX = 100;
+  const histByPost = new Map(); // id поста → { past, future }
+  let past = [], future = [], now = null, histTimer = 0, histId = null;
+  // порівняння полотна без службового: порядок атрибутів і стилів не важливий, виділення не враховується
+  function keyOf(n) {
+    if (n.nodeType === 3) return n.nodeValue;
+    if (n.nodeType !== 1) return '';
+    const at = [...n.attributes].filter(a => !/^(contenteditable|spellcheck|data-edit)$/.test(a.name)).map(a => {
+      if (a.name === 'class') { const c = [...n.classList].filter(x => x !== 'ed-sel').sort().join(' '); return c && 'class=' + c; }
+      if (a.name === 'style') { const s = [...n.style].map(p => p + ':' + n.style.getPropertyValue(p)).sort().join(';'); return s && 'style=' + s; }
+      return a.name + '=' + a.value;
+    }).filter(Boolean).sort().join('|');
+    return '<' + n.tagName + ' ' + at + '>' + [...n.childNodes].map(keyOf).join('') + '</>';
+  }
+  const snapNow = () => ({ theme: norm(state), key: postEdit.canvas ? keyOf(postEdit.canvas) : '', html: postEdit.canvas ? postEdit.canvas.innerHTML : '' });
+  function histButtons() { $('#btn-undo').disabled = !past.length; $('#btn-redo').disabled = !future.length; }
+  function histSoon() { clearTimeout(histTimer); histTimer = setTimeout(histCommit, 400); }
+  function histCommit() {
+    clearTimeout(histTimer);
+    if (!now) return;
+    const s = snapNow();
+    if (s.theme !== now.theme || s.key !== now.key) {
+      past.push({ a: now, b: s }); if (past.length > HIST_MAX) past.shift();
+      future = []; now = s;
+    }
+    histButtons();
+  }
+  function histOpen() { // відкрито пост або сторінку дизайн-системи
+    histId = postEdit.id;
+    const h = histByPost.get(histId) || { past: [], future: [] };
+    past = h.past; future = h.future; now = snapNow(); histButtons();
+  }
+  function histClose() { // перед перемиканням: лишаємо кроки самого поста, тема спільна для всіх — її кроки не переносимо
+    histCommit();
+    const own = l => l.filter(s => s.a.key !== s.b.key).map(s => ({ a: { ...s.a, theme: '' }, b: { ...s.b, theme: '' } }));
+    if (histId) histByPost.set(histId, { past: own(past), future: own(future) });
+    past = []; future = []; now = null; histButtons();
+  }
+  function histGo(back) {
+    histCommit();
+    const step = (back ? past : future).pop(); if (!step) return;
+    (back ? future : past).push(step);
+    const from = back ? step.b : step.a, to = back ? step.a : step.b, c = postEdit.canvas;
+    if (document.activeElement && panel.contains(document.activeElement)) document.activeElement.blur();
+    if (c && from.key !== to.key) {
+      const edits = () => [...c.querySelectorAll('[data-edit]')];
+      const old = edits(), focused = old.indexOf(c.ownerDocument.activeElement), picked = [...sel].map(n => old.indexOf(n));
+      sel.clear(); lastEdit = null; ffBar.hidden = true; ffRange = null;
+      c.innerHTML = to.html;
+      c.querySelectorAll('.ed-sel').forEach(n => n.classList.remove('ed-sel'));
+      applyMode();
+      const fresh = edits();
+      if (editMode === 'move') picked.forEach(i => { const n = fresh[i]; if (n) { sel.add(n); n.classList.add('ed-sel'); } });
+      else if (fresh[focused]) { const n = fresh[focused]; n.focus({ preventScroll: true }); const g = c.ownerDocument.getSelection(); g.selectAllChildren(n); g.collapseToEnd(); }
+      updateMoveInfo();
+      postEdit.dirty = keyOf(c) !== postEdit.savedKey;
+    }
+    if (from.theme !== to.theme) state = JSON.parse(to.theme);
+    now = snapNow();
+    applyPreview(); renderPanel(); changed(); histButtons(); // спершу CSS у прев'ю: панель читає з нього кольори
+  }
+  function histKey(e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    // e.code — щоб працювало і в українській розкладці
+    const undo = e.code === 'KeyZ' && !e.shiftKey, redo = (e.code === 'KeyZ' && e.shiftKey) || e.code === 'KeyY';
+    if (!undo && !redo) return;
+    if (e.target && e.target.id === 'commit-msg') return;
+    e.preventDefault(); e.stopPropagation();
+    if (!$('#btn-save').disabled) histGo(undo);
+  }
+  document.addEventListener('keydown', histKey, true);
+  ['#btn-undo', '#btn-redo'].forEach(id => $(id).addEventListener('mousedown', e => e.preventDefault())); // не знімати фокус з напису
+  $('#btn-undo').addEventListener('click', () => histGo(true));
+  $('#btn-redo').addEventListener('click', () => histGo(false));
 
   /* ── Старт: читаємо збережений стан із theme.css ── */
   (async () => {
